@@ -2,6 +2,7 @@
 <!--
   Local manifest Xiaomi Redmi Pad SE (xun) — LineageOS 24.0 (Android 17 / cp2a)
   Remote utama device/kernel/vendor/sepolicy: https://github.com/utrcepu (branch lineage-24.0)
+  Lihat PATCHES_LOS24.md untuk symlink & patch upstream yang diperlukan saat build.
 -->
 <manifest>
   <remote name="utrcepu"
