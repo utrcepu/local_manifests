@@ -3,7 +3,7 @@
 Manifest lokal khusus **LineageOS 24.0 (Android 17 / `cp2a`)** untuk Xiaomi Redmi Pad SE (`xun`).
 
 - Halaman rilis & panduan: **[utrcepu.github.io](https://utrcepu.github.io/)**
-- Unduhan build terbaru (`r5`): **[GitHub Releases](https://github.com/utrcepu/android_device_xiaomi_xun/releases)**
+- Unduhan build terbaru: **[GitHub Releases](https://github.com/utrcepu/android_device_xiaomi_xun/releases)**
 
 **100% *self-contained*:** cukup 1× `repo sync` tanpa patch manual maupun symlink manual. Seluruh **9 fork upstream** di-host di branch **`lineage-24.0-xun`** pada `utrcepu/*` (termasuk fix Screen Record di `android_frameworks_base`), dan 3 symlink SM6225 AudioReach dibuat otomatis via `<linkfile>`. Lihat [PATCHES_LOS24.md](PATCHES_LOS24.md) sebagai referensi rebase.
 
