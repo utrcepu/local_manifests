@@ -17,7 +17,7 @@ Salin `hardware/qcom-caf/sm8550/audio/graphservices/` (tanpa `.git`) ke `hardwar
 - `gpr/Android.bp` (`libar-gpr`)
 - `gsl/Android.bp` (`libar-gsl`)
 
-## 2. Patch 6 Repo Upstream / Eksternal
+## 2. Patch 7 Repo Upstream / Eksternal
 
 1. **`hardware/qcom-caf/common/qcom_defs.mk`** — pindahkan `bengal` ke `UM_5_15_LEGACY_FAMILY` ketika `TARGET_ENFORCES_QSSI` tidak kosong.
 2. **`hardware/qcom-caf/common/BoardConfigQcom.mk`** — tambahkan `$(UM_5_15_LEGACY_FAMILY)` ke 8 filter platform (`UM_PLATFORMS`, `QSSI_SUPPORTED_PLATFORMS`, `drmpp`, `gralloc4`, `TARGET_USES_QCOM_AUDIO_AR`, `GRALLOC_USAGE_PRIVATE_HEIF_VIDEO`, `old_rmnet_data`, `TARGET_GRALLOC_HANDLE_HAS_*`, `vendor/qcom/opensource/display`, `st-hal-ar-legacy`) dan set `QCOM_HARDWARE_VARIANT := sm6225`.
@@ -28,6 +28,7 @@ Salin `hardware/qcom-caf/sm8550/audio/graphservices/` (tanpa `.git`) ke `hardwar
    - `generic/vendor/common/seapp_contexts`: komentari entri duplikat `com.qualcomm.qti.poweroffalarm` (`vendor_poweroffalarm_app`) karena sudah didefinisikan sebagai `coredomain` (`vendor_qti_poweroffalarm_app`) di `device/qcom/sepolicy/generic/private/seapp_contexts:96` (wajib untuk SELinux Treble Labeling `BOARD_API_LEVEL >= 202604`).
 6. **`hardware/qcom-caf/sm6225/audio/agm/`** — perbaiki format `%ld` → `%lld` dengan cast `(long long)` untuk `int64_t` di target 32-bit `arm` pada `plugins/tinyalsa/src/agm_compress_plugin.c:146` dan `plugins/tinyalsa/src/agm_pcm_plugin.c:368`.
 7. **`hardware/qcom-caf/sm6225/display/libvmmem/Android.bp`** — nonaktifkan stub `libvmmem` & `libvmmem_headers` agar menggunakan `vendor/qcom/opensource/libvmmem` (root namespace).
+8. **`packages/apps/Settings/src/com/android/settings/applications/appcompat/UserAspectRatioDetails.java`** — perbaiki NPE pada `launchApplication()` dengan mengecek `launchIntent != null` sebelum memanggil `.addFlags(...)`.
 
 ## Catatan Penting
 - `vendor/xiaomi/xun` menggunakan `libprotobuf-cpp-full-21.7` dan `libprotobuf-cpp-lite-3.9.1-vendorcompat` langsung dari `hardware/lineage/compat`.
