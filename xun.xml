@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
   Local manifest Xiaomi Redmi Pad SE (xun) — LineageOS 24.0 (Android 17 / cp2a)
-  Remote utama device/kernel/vendor/sepolicy: https://github.com/utrcepu (branch lineage-24.0)
-  Lihat PATCHES_LOS24.md untuk symlink & patch upstream yang diperlukan saat build.
+  100% reproducible: cukup 1x `repo sync` tanpa patch manual maupun symlink manual.
+  Remote utama: https://github.com/utrcepu
 -->
 <manifest>
   <remote name="utrcepu"
@@ -16,7 +16,7 @@
   <remote name="gitlab"
           fetch="https://gitlab.com/" />
 
-  <!-- Device, Kernel, Vendor & SEPolicy (utrcepu - LineageOS 24.0 only) -->
+  <!-- Device, Kernel, Vendor & SEPolicy (utrcepu - LineageOS 24.0 Base Bersih) -->
   <project path="device/xiaomi/xun"
            name="android_device_xiaomi_xun"
            remote="utrcepu" />
@@ -30,21 +30,76 @@
            name="android_device_xiaomi_sepolicy"
            remote="utrcepu" />
 
-  <!-- Official LineageOS 24.0 Xiaomi HAL (tidak ada di default.xml, tidak perlu remove-project) -->
+  <!-- Official LineageOS 24.0 Xiaomi HAL -->
   <project path="hardware/xiaomi"
            name="LineageOS/android_hardware_xiaomi"
            remote="github"
            revision="lineage-24.0" />
 
-  <!-- SM6225 AudioReach HAL, Display, Media & sepolicy_vndr (lineage-23.2-caf-sm6225) -->
+  <!-- Fork upstream dengan patch xun (branch lineage-24.0-xun) -->
+  <remove-project name="LineageOS/android_hardware_qcom-caf_common" />
+  <project path="hardware/qcom-caf/common"
+           name="android_hardware_qcom-caf_common"
+           groups="qcom"
+           remote="utrcepu"
+           revision="lineage-24.0-xun">
+    <!-- Guard upstream LineageOS -->
+    <linkfile src="os_pickup_aosp.mk" dest="hardware/qcom/Android.mk" />
+    <linkfile src="os_pickup_sepolicy_vndr.mk" dest="device/qcom/sepolicy_vndr/SEPolicy.mk" />
+    <linkfile src="os_pickup_qssi.bp" dest="hardware/qcom-caf/msm8953/Android.bp" />
+    <linkfile src="os_pickup_qssi.bp" dest="hardware/qcom-caf/sdm660/Android.bp" />
+    <linkfile src="os_pickup_qssi.bp" dest="hardware/qcom-caf/sm8150/Android.bp" />
+    <linkfile src="os_pickup_qssi.bp" dest="hardware/qcom-caf/sm8250/Android.bp" />
+    <linkfile src="os_pickup_qssi.bp" dest="hardware/qcom-caf/sm8350/Android.bp" />
+    <linkfile src="os_pickup_qssi.bp" dest="hardware/qcom-caf/sm8450/Android.bp" />
+    <linkfile src="os_pickup_qssi.bp" dest="hardware/qcom-caf/sm8450-6.6/Android.bp" />
+    <linkfile src="os_pickup_qssi.bp" dest="hardware/qcom-caf/sm8550/Android.bp" />
+    <linkfile src="os_pickup_qssi.bp" dest="hardware/qcom-caf/sm8650/Android.bp" />
+    <linkfile src="os_pickup_qssi.bp" dest="hardware/qcom-caf/sm8750/Android.bp" />
+    <linkfile src="os_pickup_qssi.bp" dest="hardware/qcom-caf/sm8850/Android.bp" />
+    <!-- Linkfile otomatis SM6225 AudioReach (pengganti ln -s manual) -->
+    <linkfile src="os_pickup_qssi.bp" dest="hardware/qcom-caf/sm6225/Android.bp" />
+    <linkfile src="os_pickup.mk" dest="hardware/qcom-caf/sm6225/Android.mk" />
+    <linkfile src="os_pickup_audio-ar.mk" dest="hardware/qcom-caf/sm6225/audio/Android.mk" />
+  </project>
+
+  <remove-project name="LineageOS/android_vendor_lineage" />
+  <project path="vendor/lineage"
+           name="android_vendor_lineage"
+           remote="utrcepu"
+           revision="lineage-24.0-xun" />
+
+  <remove-project name="LineageOS/android_vendor_qcom_opensource_audio-hal_st-hal-ar"
+                  path="vendor/qcom/opensource/audio-hal/st-hal-ar-legacy" />
+  <project path="vendor/qcom/opensource/audio-hal/st-hal-ar-legacy"
+           name="android_vendor_qcom_opensource_audio-hal_st-hal-ar"
+           groups="qcom,lanai-audio"
+           remote="utrcepu"
+           revision="lineage-24.0-xun" />
+
+  <remove-project name="LineageOS/android_packages_apps_Settings" />
+  <project path="packages/apps/Settings"
+           name="android_packages_apps_Settings"
+           groups="pdk-fs,pdk-cw-tvc,sysui-studio"
+           remote="utrcepu"
+           revision="lineage-24.0-xun" />
+
+  <!-- SM6225 AudioReach HAL, Display, Media & sepolicy_vndr -->
   <project path="device/qcom/sepolicy_vndr/sm6225"
            name="android_device_qcom_sepolicy_vndr"
            groups="qcom,divar-vendor"
-           remote="xun-hal" />
+           remote="utrcepu"
+           revision="lineage-24.0-xun" />
   <project path="hardware/qcom-caf/sm6225/audio/agm"
            name="android_vendor_qcom_opensource_agm"
            groups="qcom,divar-audio"
-           remote="xun-hal" />
+           remote="utrcepu"
+           revision="lineage-24.0-xun" />
+  <project path="hardware/qcom-caf/sm6225/audio/graphservices"
+           name="android_vendor_qcom_opensource_audioreach-graphservices"
+           groups="qcom,divar-audio"
+           remote="utrcepu"
+           revision="lineage-24.0-xun" />
   <project path="hardware/qcom-caf/sm6225/audio/pal"
            name="android_vendor_qcom_opensource_arpal-lx"
            groups="qcom,divar-audio"
@@ -56,7 +111,8 @@
   <project path="hardware/qcom-caf/sm6225/display"
            name="hardware_qcom_display"
            groups="qcom"
-           remote="xun-hal" />
+           remote="utrcepu"
+           revision="lineage-24.0-xun" />
   <project path="hardware/qcom-caf/sm6225/media"
            name="android_hardware_qcom_media"
            groups="qcom,divar-vendor"
