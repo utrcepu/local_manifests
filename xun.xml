@@ -84,6 +84,13 @@
            remote="utrcepu"
            revision="lineage-24.0-xun" />
 
+  <remove-project name="LineageOS/android_frameworks_base" />
+  <project path="frameworks/base"
+           name="android_frameworks_base"
+           groups="pdk-cw-fs,pdk-fs,sysui-studio"
+           remote="utrcepu"
+           revision="lineage-24.0-xun" />
+
   <!-- SM6225 AudioReach HAL, Display, Media & sepolicy_vndr -->
   <project path="device/qcom/sepolicy_vndr/sm6225"
            name="android_device_qcom_sepolicy_vndr"

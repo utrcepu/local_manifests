@@ -17,7 +17,7 @@ Salin `hardware/qcom-caf/sm8550/audio/graphservices/` (tanpa `.git`) ke `hardwar
 - `gpr/Android.bp` (`libar-gpr`)
 - `gsl/Android.bp` (`libar-gsl`)
 
-## 2. Patch 7 Repo Upstream / Eksternal
+## 2. Patch 9 Repo Upstream / Eksternal
 
 1. **`hardware/qcom-caf/common/qcom_defs.mk`** — pindahkan `bengal` ke `UM_5_15_LEGACY_FAMILY` ketika `TARGET_ENFORCES_QSSI` tidak kosong.
 2. **`hardware/qcom-caf/common/BoardConfigQcom.mk`** — tambahkan `$(UM_5_15_LEGACY_FAMILY)` ke 8 filter platform (`UM_PLATFORMS`, `QSSI_SUPPORTED_PLATFORMS`, `drmpp`, `gralloc4`, `TARGET_USES_QCOM_AUDIO_AR`, `GRALLOC_USAGE_PRIVATE_HEIF_VIDEO`, `old_rmnet_data`, `TARGET_GRALLOC_HANDLE_HAS_*`, `vendor/qcom/opensource/display`, `st-hal-ar-legacy`) dan set `QCOM_HARDWARE_VARIANT := sm6225`.
@@ -29,6 +29,9 @@ Salin `hardware/qcom-caf/sm8550/audio/graphservices/` (tanpa `.git`) ke `hardwar
 6. **`hardware/qcom-caf/sm6225/audio/agm/`** — perbaiki format `%ld` → `%lld` dengan cast `(long long)` untuk `int64_t` di target 32-bit `arm` pada `plugins/tinyalsa/src/agm_compress_plugin.c:146` dan `plugins/tinyalsa/src/agm_pcm_plugin.c:368`.
 7. **`hardware/qcom-caf/sm6225/display/libvmmem/Android.bp`** — nonaktifkan stub `libvmmem` & `libvmmem_headers` agar menggunakan `vendor/qcom/opensource/libvmmem` (root namespace).
 8. **`packages/apps/Settings/src/com/android/settings/applications/appcompat/UserAspectRatioDetails.java`** — perbaiki NPE pada `launchApplication()` dengan mengecek `launchIntent != null` sebelum memanggil `.addFlags(...)`.
+9. **`frameworks/base`** — perbaikan Screen Record pada layar `16:10` (`1200×1920`) dengan codec `can-swap-width-height="1"` (`max="1920x1088"`):
+   - `packages/SystemUI/src/com/android/systemui/screenrecord/ScreenMediaRecorder.java`: *binary search* ukuran maksimal yang didukung decoder & encoder (`1088×1740` / `1742×1088`) serta guard `mTempAudioFile != null` saat muxing.
+   - `packages/SystemUI/src/com/android/systemui/screenrecord/service/ScreenRecordingService.kt`: hanya menyimpan `recordingContext` bila `startRecording()` mengembalikan `true` agar kegagalan start tidak menghasilkan file 0 byte / `NullPointerException`.
 
 ## Catatan Penting
 - `vendor/xiaomi/xun` menggunakan `libprotobuf-cpp-full-21.7` dan `libprotobuf-cpp-lite-3.9.1-vendorcompat` langsung dari `hardware/lineage/compat`.
